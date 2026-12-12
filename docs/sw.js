@@ -1,6 +1,6 @@
 // Network first (fresh when online), cache fallback (works with no signal).
-const CACHE = 'guide-0ea1e5bfb1';
-const FILES = ["./","gear.html","hooks.html","rules.html","script.html","voice.html","style.css","app.js","icon.svg","manifest.webmanifest"];
+const CACHE = 'guide-ca25a3439e';
+const FILES = ["./","gear","hooks","rules","script","voice","style.css","app.js","icon.svg","manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
@@ -13,7 +13,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  const cached = () => caches.match(e.request, { ignoreSearch: true });
+  const key = e.request.url.replace(/\.html(?=$|[?#])/, ''); // old .html links
+  const cached = () => caches.match(key, { ignoreSearch: true });
   const net = fetch(e.request).then((r) => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
     return r;

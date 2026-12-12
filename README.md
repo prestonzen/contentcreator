@@ -8,6 +8,7 @@ Live: https://contentcreator.prestonzen.com
 
 - **Pages:** `src/pages/*.html`. The first line is `<!--Title|tab|Description-->`.
 - **Reading script:** `src/script.txt`. A block starts with `## Title | set | direction`, where `set` is `main`, `stream` or `whisper`.
-- **Build:** `node build.mjs` (no dependencies). It writes `docs/`, which GitHub Pages serves.
+- **Build:** `node build.mjs` (no dependencies). It writes `docs/`.
+- **Deploy:** push to `main`. Cloudflare Pages publishes `docs/` automatically.
 
 Commit both `src/` and `docs/`. This repo is public, so keep recordings, account details and private notes out of it.

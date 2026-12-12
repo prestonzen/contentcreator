@@ -10,7 +10,7 @@ const TABS = [
   ['voice', 'Voice'],
   ['rules', 'Rules'],
 ];
-const href = (id) => (id === 'index' ? './' : `${id}.html`);
+const href = (id) => (id === 'index' ? './' : id); // Cloudflare Pages serves gear.html at /gear
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // --- Reading script -------------------------------------------------------
@@ -78,12 +78,11 @@ for (const [f, text] of Object.entries(out)) writeFileSync(`docs/${f}`, text);
 
 // Offline cache: the version changes whenever any file changes.
 const version = createHash('sha1').update(Object.values(out).join('')).digest('hex').slice(0, 10);
-const files = ['./', ...Object.keys(out).filter((f) => f !== 'index.html')];
+const files = ['./', ...Object.keys(out).filter((f) => f !== 'index.html').map((f) => f.replace('.html', ''))];
 writeFileSync(
   'docs/sw.js',
   readFileSync('src/sw.js', 'utf8').replace('{{VERSION}}', version).replace('{{FILES}}', JSON.stringify(files)),
 );
-writeFileSync('docs/CNAME', 'contentcreator.prestonzen.com\n');
 writeFileSync('docs/.nojekyll', '');
 
 console.log(`built ${files.length} files, script ${vars.SCRIPT_TOTAL} min (${vars.SCRIPT_MAIN} main), cache ${version}`);

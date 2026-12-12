@@ -13,7 +13,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  const cached = () => caches.match(e.request, { ignoreSearch: true });
+  const key = e.request.url.replace(/\.html(?=$|[?#])/, ''); // old .html links
+  const cached = () => caches.match(key, { ignoreSearch: true });
   const net = fetch(e.request).then((r) => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
     return r;
