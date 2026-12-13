@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 
 const TABS = [
   ['index', 'Shoot'],
+  ['slate', 'Slate'],
   ['gear', 'Gear'],
   ['hooks', 'Hooks'],
   ['voice', 'Voice'],

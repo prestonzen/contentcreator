@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spoken slate | Field guide</title>
+<meta name="description" content="Say it out loud before every shot, so clips can be named and filed from the transcript.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151617" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-slate">
+<main>
+<header class="slate">
+<h1 aria-live="polite">Slate. <span data-say="place">Place</span>. <span data-say="shot">Shot</span>. <span>Subject</span>.</h1>
+<p>Say it, hold still 2 seconds, then start the move.</p>
+</header>
+
+<h2 class="first">Shot words</h2>
+<p>Use only these. Tap one to put it on the card.</p>
+<div class="picks shots" data-pick="shot">
+<button type="button" value="Wide"><b>Wide</b> Static wide or establishing shot, camera still</button>
+<button type="button" value="POV"><b>POV</b> Riding or walking first-person (wrist, chest, helmet)</button>
+<button type="button" value="Pass"><b>Pass</b> Camera still, subject rides or walks past</button>
+<button type="button" value="Reveal"><b>Reveal</b> Move from blocked or low view to a big view</button>
+<button type="button" value="Pan"><b>Pan</b> Slow sideways or tilt move across a scene</button>
+<button type="button" value="Detail"><b>Detail</b> Close-up: hands, food, signs, gear</button>
+<button type="button" value="Talk"><b>Talk</b> You talking to camera</button>
+<button type="button" value="Food"><b>Food</b> Eating or cooking</button>
+<button type="button" value="Night"><b>Night</b> Low-light scene</button>
+<button type="button" value="Timelapse"><b>Timelapse</b> TimeLapse or hyperlapse mode</button>
+<button type="button" value="Slowmo"><b>Slowmo</b> Slow-mo preset</button>
+<button type="button" value="Crowd"><b>Crowd</b> Street, market, people</button>
+</div>
+
+<h2>Places</h2>
+<p>Say the place the way it's written here. Tap one and it stays on the card until you change it.</p>
+<div class="picks" data-pick="place">
+<button type="button" value="Hanoi">Hanoi</button>
+<button type="button" value="Ha Giang">Ha Giang</button>
+<button type="button" value="Quan Ba">Quan Ba</button>
+<button type="button" value="Heaven Gate">Heaven Gate</button>
+<button type="button" value="Yen Minh">Yen Minh</button>
+<button type="button" value="Tham Ma">Tham Ma</button>
+<button type="button" value="Dong Van">Dong Van</button>
+<button type="button" value="Ma Pi Leng">Ma Pi Leng</button>
+<button type="button" value="Nho Que">Nho Que</button>
+<button type="button" value="Lung Cu">Lung Cu</button>
+<button type="button" value="Meo Vac">Meo Vac</button>
+<button type="button" value="Du Gia">Du Gia</button>
+<button type="button" value="Road">Road</button>
+<button type="button" value="Homestay">Homestay</button>
+<button type="button" value="Hotel">Hotel</button>
+<button type="button" value="Airport">Airport</button>
+</div>
+<p class="gap">Add a new place by just saying it clearly. If it's not in the list, it's filed by what Whisper heard and cleaned up later.</p>
+
+<h2>How to say it</h2>
+<ul>
+<li>Always start with the word <b>“Slate”</b>. That is how the parser finds it.</li>
+<li>Short pauses between parts (the full stops). Speak clearly, close to the camera.</li>
+<li><b>Hold still for 2 seconds after the slate</b>, then start the pan or action. Those 2 seconds get trimmed.</li>
+<li>Don't say the date, day number or camera. The file already has them.</li>
+</ul>
+
+<h2>Examples</h2>
+<div class="hook"><p class="say">“Slate. Ma Pi Leng. Wide. Hairpins.”</p><p>Static wide of the switchbacks</p></div>
+<div class="hook"><p class="say">“Slate. Dong Van. Detail. Market food.”</p><p>Close-ups at the market</p></div>
+<div class="hook"><p class="say">“Slate. Nho Que. Reveal. River gorge.”</p><p>Walk-up reveal</p></div>
+<div class="hook"><p class="say">“Slate. Road. POV. Ride to Yen Minh.”</p><p>Riding footage</p></div>
+<div class="hook"><p class="say">“Slate. Homestay. Night. Dinner fire.”</p></div>
+
+<h2>Tail tag (optional)</h2>
+<p>Say one word in the last 2 seconds before you stop.</p>
+<div class="row"><h3>“Keeper”</h3><p>A great take, goes to the top of the edit pile.</p></div>
+<div class="row"><h3>“Hook”</h3><p>Could be the first 2 seconds of a Short (strong motion or payoff).</p></div>
+<div class="row"><h3>“Skip”</h3><p>Bad take. It still gets saved, but it's tagged so nobody wastes time on it.</p></div>
+
+<h2>Same for every camera</h2>
+<p>GoPro 11, X3 (say it before the 360 move), Pixel 8a, Ray-Ban glasses. With the glasses, slate before tapping into the action.</p>
+<div class="note"><h3>Bad or mixed light</h3><p>After the slate, show the color card for 2 to 3 seconds, then shoot.</p></div>
+
+<h2>What the file becomes</h2>
+<p>Whisper reads the first 8 seconds or so of each clip, and the file gets renamed and filed automatically. A clip without a slate still gets saved, but it ends up in <code>unslated</code> and needs a human to sort it.</p>
+<p><code>YYYYMMDD_HHMM_&lt;place&gt;_&lt;shot&gt;_&lt;subject&gt;_&lt;cam&gt;_&lt;seq&gt;.&lt;ext&gt;</code></p>
+<p>All lowercase, hyphens inside a part. Example:</p>
+<p><code>YYYYMMDD_0712_ma-pi-leng_wide_hairpins_gopro11_0042.mp4</code></p>
+<p>Filed under <code>vietnam\&lt;place&gt;\&lt;shot&gt;\</code>, and each clip gets a row in <code>broll_index.csv</code>.</p>
+<details><summary>Index columns</summary><p>New name, original name, card dump folder, date, time, place, shot, subject, tag (keeper, hook or skip), camera, duration, GPS, slate text as heard.</p></details>
+
+</main>
+<nav aria-label="Sections"><a class="t-index" href="./">Shoot</a><a class="t-slate" href="slate" aria-current="page">Slate</a><a class="t-gear" href="gear">Gear</a><a class="t-hooks" href="hooks">Hooks</a><a class="t-voice" href="voice">Voice</a><a class="t-rules" href="rules">Rules</a></nav>
+<script src="app.js" defer></script>
+</body>
+</html>

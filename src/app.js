@@ -24,6 +24,25 @@ for (const btn of document.querySelectorAll('[data-reset]')) {
   });
 }
 
+// Slate card: tap a place and a shot word. Tap again to clear. The place is remembered.
+for (const group of document.querySelectorAll('[data-pick]')) {
+  const kind = group.dataset.pick;
+  const slot = document.querySelector(`[data-say="${kind}"]`);
+  const blank = slot.textContent;
+  const show = (value) => {
+    slot.textContent = value || blank;
+    for (const b of group.children) b.setAttribute('aria-pressed', b.value === value);
+  };
+  show(kind === 'place' ? store.get('slate-place') : null);
+  group.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const value = b.getAttribute('aria-pressed') === 'true' ? null : b.value;
+    show(value);
+    if (kind === 'place') store.set('slate-place', value);
+  });
+}
+
 // Reading script: text size, and keep the screen on while reading.
 const sizer = document.querySelector('[data-sizer]');
 if (sizer) {
