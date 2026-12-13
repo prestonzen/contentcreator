@@ -1,6 +1,6 @@
 // Network first (fresh when online), cache fallback (works with no signal).
-const CACHE = 'guide-060b8a87d7';
-const FILES = ["./","gear","gopro","hooks","rules","script","slate","voice","style.css","app.js","icon.svg","manifest.webmanifest"];
+const CACHE = 'guide-aed550b8b9';
+const FILES = ["./","gear","gopro","hooks","live","rules","script","slate","voice","style.css","app.js","icon.svg","manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

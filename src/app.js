@@ -5,7 +5,7 @@ const store = {
 };
 const boxes = [...document.querySelectorAll('input[data-k]')];
 const count = document.querySelector('[data-count]');
-const shots = boxes.filter((b) => b.dataset.k.startsWith('s-')); // per-location ticks
+const shots = boxes.filter((b) => b.dataset.k.startsWith(count?.dataset.count)); // the ticks being counted
 const update = () => {
   if (count) count.textContent = `${shots.filter((b) => b.checked).length} of ${shots.length} done`;
 };

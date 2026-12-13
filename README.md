@@ -1,6 +1,6 @@
 # contentcreator
 
-A mobile-first field guide for filming travel and gaming content: shot checklist, spoken slate, gear guide, GoPro presets, hooks, a voice recording guide with a reading script, and content rules. It works offline after the first visit.
+A mobile-first field guide for filming travel and gaming content: shot checklist, LIVE checklist, spoken slate, gear guide, GoPro presets, hooks, a voice recording guide with a reading script, and content rules. It works offline after the first visit.
 
 Live: https://contentcreator.prestonzen.com
 
